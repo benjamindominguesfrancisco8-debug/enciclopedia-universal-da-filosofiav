@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Enciclopédia Universal da Filosofia.
+          Conheça filósofos, obras, escolas e conceitos
+          de toda a história da humanidade.">
+
+    <meta name="theme-color" content="#f8f5ee">
+
+    <title>
+        Enciclopédia Universal da Filosofia
+    </title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <div id="reading-progress"></div>
+
+    <header class="header">
+
+        <div class="header-container">
+
+            <a href="#inicio" class="brand">
+
+                <span class="brand-symbol">Ω</span>
+
+                <div class="brand-text">
+                    <strong>EUF</strong>
+                    <small>Enciclopédia Universal</small>
+                </div>
+
+            </a>
+
+            <button
+                id="menu-toggle"
+                class="menu-toggle"
+                aria-label="Abrir menu"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <nav id="navigation" class="navigation">
+
+                <a href="#inicio">Início</a>
+                <a href="#filosofos">Filósofos</a>
+                <a href="#escolas">Escolas</a>
+                <a href="#obras">Obras</a>
+                <a href="#conceitos">Conceitos</a>
+                <a href="#cronologia">Cronologia</a>
+                <a href="#favoritos">Favoritos</a>
+
+            </nav>
+
+            <button
+                id="theme-toggle"
+                class="icon-button"
+                aria-label="Alternar tema">
+                ☾
+            </button>
+
+        </div>
+
+    </header>
+
+    <main id="main-content">
+
+        <section id="inicio" class="hero">
+
+            <div class="hero-decoration"></div>
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    CONHECIMENTO UNIVERSAL
+                </div>
+
+                <h1>
+                    Enciclopédia Universal
+                    <span>da Filosofia</span>
+                </h1>
+
+                <p class="hero-description">
+                    Explore os grandes pensadores,
+                    as ideias, as obras e as tradições
+                    filosóficas que moldaram a humanidade.
+                </p>
+
+                <div class="search-container">
+
+                    <span class="search-icon">⌕</span>
+
+                    <input
+                        type="search"
+                        id="global-search"
+                        placeholder="Pesquisar filósofos, obras e conceitos..."
+                        autocomplete="off"
+                        aria-label="Pesquisar na enciclopédia">
+
+                    <div
+                        id="search-results"
+                        class="search-results"
+                        hidden>
+                    </div>
+
+                </div>
+
+                <div class="hero-actions">
+
+                    <a href="#filosofos" class="button primary">
+                        Explorar filósofos
+                    </a>
+
+                    <a href="#cronologia" class="button secondary">
+                        Linha do tempo
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="statistics container">
+
+            <div class="stat">
+                <strong id="count-philosophers">0</strong>
+                <span>Filósofos</span>
+            </div>
+
+            <div class="stat">
+                <strong id="count-schools">0</strong>
+                <span>Escolas</span>
+            </div>
+
+            <div class="stat">
+                <strong id="count-works">0</strong>
+                <span>Obras</span>
+            </div>
+
+            <div class="stat">
+                <strong id="count-concepts">0</strong>
+                <span>Conceitos</span>
+            </div>
+
+        </section>
+
+        <section id="filosofos" class="section container">
+
+            <div class="section-heading">
+
+                <div class="eyebrow">PENSADORES</div>
+
+                <h2>Biblioteca de filósofos</h2>
+
+                <p>
+                    Conheça os principais representantes
+                    da história do pensamento.
+                </p>
+
+            </div>
+
+            <div class="filters">
+
+                <label for="era-filter">Período:</label>
+
+                <select id="era-filter">
+                    <option value="">Todos os períodos</option>
+                    <option value="Antiga">Antiga</option>
+                    <option value="Medieval">Medieval</option>
+                    <option value="Moderna">Moderna</option>
+                    <option value="Contemporânea">
+                        Contemporânea
+                    </option>
+                </select>
+
+            </div>
+
+            <div id="philosophers-grid" class="card-grid"></div>
+
+        </section>
+
+        <section id="escolas" class="section alternate">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">TRADIÇÕES</div>
+
+                    <h2>Escolas filosóficas</h2>
+
+                    <p>
+                        Correntes de pensamento e suas ideias.
+                    </p>
+
+                </div>
+
+                <div id="schools-grid" class="card-grid"></div>
+
+            </div>
+
+        </section>
+
+        <section id="obras" class="section container">
+
+            <div class="section-heading">
+
+                <div class="eyebrow">BIBLIOGRAFIA</div>
+
+                <h2>Grandes obras</h2>
+
+                <p>
+                    Livros fundamentais da filosofia.
+                </p>
+
+            </div>
+
+            <div id="works-grid" class="card-grid"></div>
+
+        </section>
+
+        <section id="conceitos" class="section alternate">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">VOCABULÁRIO</div>
+
+                    <h2>Conceitos filosóficos</h2>
+
+                </div>
+
+                <div id="concepts-grid" class="card-grid"></div>
+
+            </div>
+
+        </section>
+
+        <section id="cronologia" class="section container">
+
+            <div class="section-heading">
+
+                <div class="eyebrow">HISTÓRIA</div>
+
+                <h2>Linha do tempo</h2>
+
+            </div>
+
+            <div id="timeline" class="timeline"></div>
+
+        </section>
+
+        <section id="favoritos" class="section alternate">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">BIBLIOTECA PESSOAL</div>
+
+                    <h2>Meus favoritos</h2>
+
+                </div>
+
+                <div id="favorites-grid" class="card-grid"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <dialog id="article-dialog" class="article-dialog">
+
+        <div class="dialog-toolbar">
+
+            <button id="favorite-button" class="button secondary">
+                ☆ Favoritar
+            </button>
+
+            <button id="close-article" class="icon-button"
+                    aria-label="Fechar artigo">
+                ×
+            </button>
+
+        </div>
+
+        <article id="article-content"></article>
+
+    </dialog>
+
+    <button
+        id="back-to-top"
+        class="back-to-top"
+        aria-label="Voltar ao topo">
+        ↑
+    </button>
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-symbol">Ω</div>
+
+            <h2>Enciclopédia Universal da Filosofia</h2>
+
+            <p>
+                Conhecimento, razão e pensamento crítico.
+            </p>
+
+            <p class="footer-small">
+                © <span id="year"></span>
+                Enciclopédia Universal da Filosofia.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
